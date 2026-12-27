@@ -7,18 +7,28 @@ export const profile = {
     github: "https://github.com/marcelbraghini",
     objective: "Busco atuar no desenvolvimento de software",
     summary:
-        "Arquiteto e Desenvolvedor de Software com mais de 8 anos de experiência em desenvolvimento. Com experiência no desenvolvimento e manutenção de arquiteturas orientadas a microsserviços. Atuação no ciclo de vida de uma solução, desde a análise da demanda junto ao cliente, integrações, refinamento técnico, elaboração de documentação, diagramas, apresentações para fechamento de solução, apoio ao time de desenvolvimento até a entrega em produção. Apesar de estar atuando como Arquiteto de Software no momento minha paixão ainda é programar :D",
+        "Atuo como Arquiteto de Software na concepção e implementação de arquiteturas de microsserviços e micro frontends, de forma end-to-end: da definição técnica e mentoria de equipe à entrega em produção e monitoramento. Minha transição de desenvolvedor para arquiteto, junto da especialização em projetos, me permite transformar necessidades de negócio em soluções técnicas.",
     skills: {
-        languagesFrameworks: ["Java", "Python", "Node.js", "Vue.js"],
-        architecture: ["Microsserviços", "BFFs", "Micro Front-ends"],
+        languagesFrameworks: ["Java",
+            "Python",
+            "Node.js",
+            "Vue.js",
+            "React.js"],
+        architecture: ["Microsserviços",
+            "BFFs",
+            "Micro Frontends"],
         toolsPlatforms: [
-            "Azure DevOps (CI/CD)",
+            "Azure DevOps",
             "RabbitMQ",
+            "Docker",
+            "SonarQube",
             "Redis",
             "MongoDB",
             "Kubernetes",
         ],
-        monitoring: ["Kibana", "Grafana"],
+        monitoring: ["Kibana",
+            "Grafana",
+            "Datadog"],
     },
     experience: [
         {
@@ -33,6 +43,7 @@ export const profile = {
                 "Acompanhamento de homologação e deploy até produção",
             ],
             projects: [
+                "Pagamento automático por pix e por cartão",
                 "Gestão de serviços digitais, listagem de faturas, conta digital",
                 "Entenda sua fatura, integração com AEM para conteúdos dinâmicos",
                 "FAQ com AEM e importação massiva de novos produtos",
