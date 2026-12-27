@@ -1,91 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { profile } from "../data/profile";
+import Contact from "../components/Contact.astro";
+import Education from "../components/Education.astro";
+import Experience from "../components/Experience.astro";
+import Hero from "../components/Hero.astro";
+import Skills from "../components/Skills.astro";
 const pageTitle = "Início";
 ---
 
 <BaseLayout pageTitle={pageTitle}>
-    <section id="sobre" class="hero">
-        <p class="subtitle">{profile.summary}</p>
-    </section>
-
-    <section id="habilidades">
-        <h2>Habilidades Técnicas</h2>
-        <div class="skills">
-            <div>
-                <h3>Linguagens e Frameworks</h3>
-                <ul>
-                    {
-                        profile.skills.languagesFrameworks.map((s) => (
-                            <li>{s}</li>
-                        ))
-                    }
-                </ul>
-            </div>
-            <div>
-                <h3>Arquitetura</h3>
-                <ul>
-                    {profile.skills.architecture.map((s) => <li>{s}</li>)}
-                </ul>
-            </div>
-            <div>
-                <h3>Ferramentas e Plataformas</h3>
-                <ul>
-                    {profile.skills.toolsPlatforms.map((s) => <li>{s}</li>)}
-                </ul>
-            </div>
-            <div>
-                <h3>Monitoramento</h3>
-                <ul>
-                    {profile.skills.monitoring.map((s) => <li>{s}</li>)}
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="experiencia">
-        <h2>Experiência</h2>
-        {
-            profile.experience.map((job) => (
-                <article class="job">
-                    <header>
-                        <h3>{job.company}</h3>
-                        <span class="period">{job.period}</span>
-                        {job.role && <span class="role"> · {job.role}</span>}
-                    </header>
-                    {job.details && (
-                        <ul>
-                            {job.details.map((d) => (
-                                <li>{d}</li>
-                            ))}
-                        </ul>
-                    )}
-                    {job.projects && job.projects.length > 0 && (
-                        <div class="projects">
-                            <strong>Principais projetos:</strong>
-                            <ul>
-                                {job.projects.map((p) => (
-                                    <li>{p}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-                </article>
-            ))
-        }
-    </section>
-
-    <section id="formacao">
-        <h2>Formação</h2>
-        <ul>
-            {
-                profile.education.map((e) => (
-                    <li>
-                        <strong>{e.degree}</strong> — {e.institution}{" "}
-                        <span class="period">({e.period})</span>
-                    </li>
-                ))
-            }
-        </ul>
-    </section>
+    <Hero />
+    <Skills />
+    <Experience />
+    <Education />
+    <Contact />
 </BaseLayout>

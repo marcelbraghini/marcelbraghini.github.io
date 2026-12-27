@@ -1,0 +1,24 @@
+---
+import { profile } from "../data/profile";
+const current = profile.experience[0];
+---
+
+<section id="sobre" class="hero">
+    <div>
+        <h1>Marcel Braghini</h1>
+        <p class="hero-role">{current.role}</p>
+        <p class="hero-summary">{profile.summary}</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="#contato">Fale comigo</a>
+            <a class="btn" href="#experiencia">Ver experiência</a>
+        </div>
+    </div>
+    <div class="hero-photo">
+        <img
+            src="/marcel-photo.png"
+            alt="Foto de Marcel Braghini"
+            width="455"
+            height="549"
+        />
+    </div>
+</section>

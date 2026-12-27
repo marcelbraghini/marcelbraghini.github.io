@@ -1,0 +1,18 @@
+---
+import Section from "./Section.astro";
+import { profile } from "../data/profile";
+---
+
+<Section id="formacao" eyebrow="Estudos" title="Formação">
+    <div class="education">
+        {
+            profile.education.map((e) => (
+                <article class="card reveal">
+                    <span class="period">{e.period}</span>
+                    <h3>{e.degree}</h3>
+                    <p>{e.institution}</p>
+                </article>
+            ))
+        }
+    </div>
+</Section>

@@ -1,4 +1,4 @@
-# MBTECH — Marcel Braghini
+# Marcel Braghini
 
 Este repositório contém o site pessoal de Marcel Braghini, construído com [Astro](https://astro.build/).
 

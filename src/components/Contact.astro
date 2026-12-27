@@ -1,0 +1,91 @@
+---
+import Icon from "./Icon.astro";
+import { profile } from "../data/profile";
+
+const channels = [
+    {
+        label: "E-mail",
+        icon: "mail",
+        value: profile.email,
+        href: `mailto:${profile.email}`,
+    },
+    {
+        label: "WhatsApp",
+        icon: "whatsapp",
+        value: profile.phone,
+        href: `https://wa.me/55${profile.phone.replace(/\D/g, "")}`,
+    },
+    {
+        label: "LinkedIn",
+        icon: "linkedin",
+        value: "Marcel Braghini",
+        href: profile.linkedin,
+    },
+    {
+        label: "GitHub",
+        icon: "github",
+        value: "@marcelbraghini",
+        href: profile.github,
+    },
+] as const;
+---
+
+<section id="contato" class="section">
+    <div class="contact-panel">
+        <header class="section-head">
+            <span class="eyebrow">Contato</span>
+            <h2>Vamos conversar?</h2>
+            <p>Fique à vontade para me contatar pelos canais abaixo.</p>
+        </header>
+        <div class="contact-grid">
+            {
+                channels.map((c) => (
+                    <a
+                        class="card contact-card"
+                        href={c.href}
+                        target={
+                            c.href.startsWith("http") ? "_blank" : undefined
+                        }
+                        rel="noopener"
+                    >
+                        <span class="icon-badge">
+                            <Icon name={c.icon} />
+                        </span>
+                        <span class="contact-text">
+                            <strong>{c.label}</strong>
+                            <small>{c.value}</small>
+                        </span>
+                        <span class="arrow" aria-hidden="true">
+                            ↗
+                        </span>
+                    </a>
+                ))
+            }
+        </div>
+        <button
+            type="button"
+            class="btn btn-primary copy-email"
+            data-email={profile.email}
+            aria-live="polite"
+        >
+            Copiar e-mail
+        </button>
+    </div>
+</section>
+
+<script>
+    const button = document.querySelector<HTMLButtonElement>(".copy-email");
+    let timer: number;
+    button?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.email!);
+            button.textContent = "E-mail copiado ✓";
+        } catch {
+            button.textContent = button.dataset.email!;
+        }
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+            button.textContent = "Copiar e-mail";
+        }, 2500);
+    });
+</script>

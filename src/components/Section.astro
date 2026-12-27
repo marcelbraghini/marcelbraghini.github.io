@@ -1,0 +1,16 @@
+---
+export interface Props {
+    id: string;
+    eyebrow: string;
+    title: string;
+}
+const { id, eyebrow, title } = Astro.props;
+---
+
+<section id={id} class="section">
+    <header class="section-head">
+        <span class="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+    </header>
+    <slot />
+</section>

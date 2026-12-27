@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+
 const {
     title = "Marcel Braghini",
     description = "Arquiteto e Desenvolvedor de Software",
@@ -12,27 +14,23 @@ const {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
-        <link rel="icon" href="/favicon.png" type="image/png" />
+        <meta name="theme-color" content="#090e0c" />
+        <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <title>{pageTitle ? `${pageTitle} · ${title}` : title}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="/styles/global.css" />
     </head>
     <body>
         <header class="site-header">
             <div class="container">
                 <a href="/" class="brand">
-                    <img
-                        src="/marcel-photo.png"
-                        alt="Foto de Marcel Braghini"
-                        class="brand-avatar"
-                        width="48"
-                        height="48"
-                    />
+                    <img src="/favicon.svg" alt="" width="38" height="38" />
                     <span>Marcel Braghini</span>
                 </a>
                 <button
@@ -60,17 +58,11 @@ const {
                 </button>
                 <nav class="nav" id="site-nav">
                     <a href="/#sobre">Sobre</a>
-                    <a href="/contato">Contato</a>
+                    <a href="/#habilidades">Habilidades</a>
+                    <a href="/#experiencia">Experiência</a>
+                    <a href="/#formacao">Formação</a>
+                    <a href="/#contato">Contato</a>
                 </nav>
-                <a href="/" class="logo-link" aria-label="Página inicial">
-                    <img
-                        src="/logo.png"
-                        alt="Logotipo"
-                        class="site-logo"
-                        width="54"
-                        height="54"
-                    />
-                </a>
             </div>
         </header>
         <main class="container">
@@ -78,7 +70,7 @@ const {
         </main>
         <footer class="site-footer">
             <div class="container">
-                <p>© {new Date().getFullYear()} Marcel Braghini. MBTECH.</p>
+                <p>© {new Date().getFullYear()} Marcel Braghini.</p>
             </div>
         </footer>
         <script is:inline>

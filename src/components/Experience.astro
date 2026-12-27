@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import { profile } from "../data/profile";
+---
+
+<Section id="experiencia" eyebrow="Trajetória" title="Experiência">
+    <ol class="timeline">
+        {
+            profile.experience.map((job) => (
+                <li
+                    class:list={[
+                        "timeline-item",
+                        { current: job.period.includes("atual") },
+                    ]}
+                >
+                    <article class="card reveal">
+                        <header class="job-head">
+                            <div>
+                                <h3>{job.role}</h3>
+                                <p class="company">{job.company}</p>
+                            </div>
+                            <span class="period">{job.period}</span>
+                        </header>
+                        {job.details && (
+                            <ul class="job-details">
+                                {job.details.map((d) => (
+                                    <li>{d}</li>
+                                ))}
+                            </ul>
+                        )}
+                        {job.projects && (
+                            <details class="projects">
+                                <summary>
+                                    Principais projetos ({job.projects.length})
+                                </summary>
+                                <ul>
+                                    {job.projects.map((p) => (
+                                        <li>{p}</li>
+                                    ))}
+                                </ul>
+                            </details>
+                        )}
+                    </article>
+                </li>
+            ))
+        }
+    </ol>
+</Section>

@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import { profile } from "../data/profile";
+
+const groups = [
+    {
+        title: "Linguagens e Frameworks",
+        icon: "code",
+        items: profile.skills.languagesFrameworks,
+    },
+    {
+        title: "Arquitetura",
+        icon: "architecture",
+        items: profile.skills.architecture,
+    },
+    {
+        title: "Ferramentas e Plataformas",
+        icon: "tools",
+        items: profile.skills.toolsPlatforms,
+    },
+    {
+        title: "Monitoramento",
+        icon: "monitoring",
+        items: profile.skills.monitoring,
+    },
+] as const;
+---
+
+<Section id="habilidades" eyebrow="Stack" title="Habilidades Técnicas">
+    <div class="skills">
+        {
+            groups.map((group) => (
+                <div class="card reveal">
+                    <div class="skill-head">
+                        <span class="icon-badge">
+                            <Icon name={group.icon} />
+                        </span>
+                        <h3>{group.title}</h3>
+                    </div>
+                    <ul class="chips">
+                        {group.items.map((item) => (
+                            <li>{item}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))
+        }
+    </div>
+</Section>
